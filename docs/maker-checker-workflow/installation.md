@@ -1,36 +1,53 @@
 # Installation
 
-### 1. Merge the package files
+Follow these steps to install the UnoPim Maker Checker Workflow extension.
 
-Unzip the extension package and merge the `packages/` folder into your Unopim project root.
+> [!IMPORTANT]
+> If you also use the **UnoPim DAM** extension, install Maker Checker first, then install DAM.
 
-### 2. Register the service provider
+---
 
-Add to `bootstrap/providers.php`:
+## Step 1 - Add the package files
 
-```php
-use Webkul\MakerChecker\Providers\MakerCheckerServiceProvider;
+Download the extension ZIP file and unzip it. Merge the `packages/` folder from the ZIP into the root of your UnoPim project, so the module ends up in:
 
-return [
-    // ...existing providers...
-    MakerCheckerServiceProvider::class,
-];
+```
+packages/Webkul/MakerChecker
 ```
 
-> [!NOTE]
-> This registers `MakerCheckerServiceProvider` in Laravel so the module can bootstrap its services, workflow bindings, and package configuration during application startup.
+## Step 2 - Register the service provider
 
-### 3. Update Composer autoload
+Open `bootstrap/providers.php` and add the following line to the list of providers:
 
-In `composer.json`, add under `autoload.psr-4`:
+```php
+Webkul\MakerChecker\Providers\MakerCheckerServiceProvider::class,
+```
+
+## Step 3 - Register the Concord module
+
+Open `config/concord.php` and add the module's provider to the `modules` array, after the other `Webkul\...\ModuleServiceProvider` entries:
+
+```php
+'modules' => [
+    // ...existing modules...
+    Webkul\MakerChecker\Providers\ModuleServiceProvider::class,
+],
+```
+
+> [!WARNING]
+> If you skip this step, **Maker Checker → Configuration** fails with the error `Target [Webkul\MakerChecker\Contracts\Configuration] is not instantiable`.
+
+## Step 4 - Update Composer autoload
+
+Open `composer.json` and add the following line under the `autoload > psr-4` section:
 
 ```json
 "Webkul\\MakerChecker\\": "packages/Webkul/MakerChecker/src"
 ```
 
-### 4. Run installation commands
+## Step 5 - Run the setup commands
 
-Run these in order:
+Run the following commands in order:
 
 ```bash
 composer dump-autoload
@@ -40,67 +57,62 @@ php artisan vendor:publish --provider="Webkul\MakerChecker\Providers\MakerChecke
 php artisan db:seed --class="Webkul\MakerChecker\Database\Seeders\MakerCheckerStagesSeeder"
 ```
 
-Command purpose:
-
-- `composer dump-autoload`: Regenerates Composer's autoloader mapping to include the newly added namespace.
-- `php artisan optimize:clear`: Clears all cached files (bootstrap, configuration, routes, and views) to load the new changes.
-- `php artisan migrate`: Runs pending database migrations required by the package.
-- `php artisan vendor:publish --provider="Webkul\MakerChecker\Providers\MakerCheckerServiceProvider"`: Copies the pre-built Maker Checker CSS, JS and icon font to `public/themes/maker_checker/build`. The package has no publishable config file.
-- `php artisan db:seed --class="Webkul\MakerChecker\Database\Seeders\MakerCheckerStagesSeeder"`: Seeds the five workflow stages (Draft, Waiting for Approval, Approved, Rejected, Published) into the `makerchecker_stages` table.
+| Command | Purpose |
+|---|---|
+| `composer dump-autoload` | Regenerates Composer's autoloader so UnoPim can find the module's classes. |
+| `php artisan optimize:clear` | Clears cached bootstrap, configuration, route and view files. |
+| `php artisan migrate` | Creates the Maker Checker tables (configuration, drafts, comments and stages). |
+| `php artisan vendor:publish ...` | Copies the pre-built Maker Checker CSS, JS and icon font to `public/themes/maker_checker/build`. The package has no publishable config file. |
+| `php artisan db:seed ...` | Seeds the five workflow stages (Draft, Waiting for Approval, Approved, Rejected, Published) into the `makerchecker_stages` table. |
 
 > [!WARNING]
 > Do not skip the seeder. Without the stages, no request appears in **Maker Checker > Approval Requests**, because the list filters requests by stage name.
 
-### 5. Build front-end assets (only if you change the package)
+> [!NOTE]
+> The package ships with pre-built front-end assets, and `vendor:publish` in the previous step already copies them to `public/themes/maker_checker/build`. The root UnoPim `npm run build` does not build Maker Checker assets. Rebuild only if you modify the package's Vue or CSS sources, and run the build inside the package folder (`cd packages/Webkul/MakerChecker`).
 
-The package ships pre-built assets, and `vendor:publish` in step 4 already copies them to `public/themes/maker_checker/build`. The root UnoPim `npm run build` does not build Maker Checker assets.
+## Step 6 - Configure email
 
-Rebuild only if you modify the package's Vue or CSS sources. Run the build inside the package folder:
+Notifications are also sent by email. Add your mail settings to `.env`:
 
 ```bash
-cd packages/Webkul/MakerChecker
-npm install
-npm run build
+MAIL_MAILER=smtp
+MAIL_HOST=smtp.example.com
+MAIL_PORT=587
+MAIL_USERNAME=your_username
+MAIL_PASSWORD=your_password
+MAIL_ENCRYPTION=tls
+MAIL_FROM_ADDRESS=pim@example.com
 ```
 
-| Command | Purpose |
-|---|---|
-| `npm install` | Installs the package's frontend build dependencies. |
-| `npm run build` | Builds the Maker Checker assets into `public/themes/maker_checker/build`. |
+Then run `php artisan optimize:clear` again so the new settings load. Queue workers keep the mail settings they started with, so after changing mail settings run `php artisan config:clear` (or `php artisan config:cache` if you cache config) and `php artisan queue:restart`.
 
-### 6. Start the queue worker
+## Step 7 - Start the queue worker
 
-Email notifications are dispatched as queued jobs. Keep a worker running:
+Email notifications are queued, so a queue worker must be running:
 
 ```bash
 php artisan queue:work
 ```
 
-| Command | Purpose |
-|---|---|
-| `php artisan queue:work` | Starts a queue worker to process Maker Checker background jobs (including notifications). |
+> **Tip:** On a live server, run the queue worker under a process manager such as Supervisor, so it restarts automatically after a crash or deploy.
 
 > [!NOTE]
 > Without a running worker, notification emails stay in the queue and are never sent (unless `QUEUE_CONNECTION=sync`). In-app notifications are not queued.
 
-### 7. Configure email notifications
+Emails are sent only when **Send Notifications** is enabled in the Maker Checker configuration. See [Configuration](./configuration).
 
-Add your mail settings to `.env`:
+---
 
-```bash
-MAIL_MAILER=smtp
-MAIL_HOST=smtp.mailtrap.io
-MAIL_PORT=2525
-MAIL_USERNAME=your_username
-MAIL_PASSWORD=your_password
-MAIL_ENCRYPTION=tls
-```
+## Verify the installation
 
-> [!NOTE]
-> Queue workers keep the mail settings they started with. After you change mail settings in `.env`, run `php artisan config:clear` (or `php artisan config:cache` if you cache config) and `php artisan queue:restart`.
+Log in to UnoPim as an administrator. A **Maker Checker** entry with **Configuration** and **Approval Requests** links appears in the left sidebar. That confirms the extension is installed.
 
-Emails are sent only when **Send Notifications** is enabled in the Maker Checker configuration. See [Checker End](./checker-end).
+![Maker Checker menu in the UnoPim sidebar](./images/side-menu.png)
 
-### 8. Verify
+If the menu doesn't appear, run `php artisan optimize:clear` again and refresh the page.
 
-Open the Unopim admin panel — a **Maker Checker** section should appear in the sidebar with **Approval Requests** and **Configuration** links.
+## What's next
+
+1. [Create the maker and checker roles and users](./roles-and-users).
+2. [Enable and configure the workflow](./configuration).
