@@ -11,7 +11,7 @@ If your UnoPim has the **AI Agent** extension installed, you can ask the agent t
 1. Open the AI chat.
 2. Click the **Capabilities** tab.
 3. Click the **DeepL Translate** tile.
-4. The chat opens with a starter prompt — replace `:sku` with a real SKU and send.
+4. The chat opens with a starter prompt - replace `:sku` with a real SKU and send.
 
 Example:
 

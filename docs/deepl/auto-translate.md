@@ -1,8 +1,8 @@
 # Translate after import or save
 
-When auto-translate is on, DeepL fills missing translations for you — no extra clicks.
+When auto-translate is on, DeepL fills missing translations for you - no extra clicks.
 
-> **Before you start.** Set up auto-translate on your default key — see [Credentials → Settings](./credentials), turn on **Enable Auto Translate**, and fill in the **Mapping**. Tick **AI Translate** on every field that should be auto-translated (see [Mark fields](./attribute-setup)).
+> **Before you start.** Set up auto-translate on your default key - see [Credentials > Settings](./credentials), turn on **Enable Auto Translate**, and fill in the **Mapping**. Tick **AI Translate** on every field that should be auto-translated (see [Mark fields](./attribute-setup)).
 
 ## After every import
 
@@ -12,7 +12,7 @@ Every product import ends with a translation pass:
 2. Empty target-language values get filled by DeepL.
 3. If **Replace Existing Value** is on, it also overwrites values that are already filled. If off, those are left alone.
 
-Watch the runs in [Watch progress](./tracker).
+Watch the run in [Watch progress](./tracker).
 
 ## After saving a product
 
@@ -27,4 +27,4 @@ Watch it in [Watch progress](./tracker).
 
 ## Turn it off
 
-Open the default key and turn **Enable Auto Translate** off. Both flows stop straight away. Your mapping stays saved, so turning it back on later is one click.
+Open the default key, turn **Enable Auto Translate** off, and click **Save changes** in the save bar. Both flows stop straight away. Your mapping stays saved, so turning it back on later is one click.
