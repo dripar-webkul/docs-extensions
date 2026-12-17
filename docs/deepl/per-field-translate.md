@@ -14,9 +14,9 @@ The fastest way to translate a single field on a product.
 
 A short wizard opens.
 
-![Translate one field — wizard](./images/one-field-translate-modal.png)
+![Translate one field - wizard](./images/one-field-translate-modal.png)
 
-### Step 1 — Source
+### Step 1 - Source
 
 Pick:
 
@@ -25,18 +25,18 @@ Pick:
 
 These are pre-filled with the page you're already on.
 
-Click **Next →**.
+Click **Next**.
 
-### Step 2 — Target
+### Step 2 - Target
 
 Pick:
 
-- **Target channels** — one or more.
-- **Target locales** — one or more. **Select all** picks every available language.
+- **Target channels** - one or more.
+- **Target locales** - one or more. **Select all** picks every available language.
 
 Click **DeepL Translate**.
 
-### Step 3 — Preview & save
+### Step 3 - Preview & save
 
 ![Preview translated text before saving](./images/one-field-translated-modal.png)
 
@@ -44,13 +44,16 @@ Each target language shows the translated text in a box you can edit. Tweak anyt
 
 - **← Back** — go back a step.
 - **Cancel** — discard.
-- **Apply** — save into the product.
+- **Apply** — queue a background job that saves the translations into the product.
 
-You'll see *Translation saved.*
+You'll see *Translation saved.* The values appear once the queue worker has run the job.
+
+> [!NOTE]
+> Apply only fills target languages that are empty. A target that already has a value is left unchanged, even if you edited the preview.
 
 ## If the button isn't showing
 
-Walk through the list — the first reason is the most common:
+Walk through the list - the first reason is the most common:
 
 1. Is **AI Translate** ticked on the field? See [Mark fields](./attribute-setup).
 2. Is the field a **Text** or **Textarea**?

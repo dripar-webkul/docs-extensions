@@ -6,7 +6,7 @@ Map UnoPim product attributes to ERPNext **Item** fields before exporting produc
 
 When you export products to ERPNext, UnoPim uses your attribute mapping to decide which product data is sent to each ERPNext Item field. Configure these mappings once so every export uses the same field alignment.
 
-Open the mapping screen from **ERPNext → Attribute Mappings**.
+Open the mapping screen from **ERPNext → Credentials → Edit → ERPNext Attribute Mapping**.
 
 ## How the mapping screen works
 
@@ -19,6 +19,9 @@ The attribute mapping screen has three columns:
 | **Fixed Value** | Optional constant value applied to an ERPNext field for every exported product, used when no attribute is mapped. |
 
 A **required** ERPNext field is satisfied when **either** an attribute is mapped **or** a fixed value is provided - the two are interchangeable sources for the same field. Required fields are listed first on the screen.
+
+> [!WARNING]
+> **Item Code** and **Item Name** must be mapped to an attribute. A fixed value is ignored for these two fields, because every Item needs its own code and name.
 
 ## Mappable Item fields
 
@@ -38,12 +41,13 @@ The following ERPNext Item fields can be mapped to UnoPim attributes out of the 
 | **Is Stock Item** | Boolean | | Whether stock is tracked for this item. |
 | **Is Sales Item** | Boolean | | Eligible to appear on Sales Orders / Invoices. |
 | **Is Purchase Item** | Boolean | | Eligible to appear on Purchase Orders / Invoices. |
-| **Has Variants** | Boolean | | True if this is a template with variants. |
 | **Minimum Order Qty** | Number | | Smallest quantity that can be ordered. |
 | **Safety Stock** | Number | | Minimum stock kept on hand. |
 | **Lead Time (days)** | Number | | Days needed to procure / produce. |
 | **Shelf Life (days)** | Number | | Days before expiry for perishable items. |
 | **Country of Origin** | Text, Select | | Country of origin code (ISO). |
+
+> **Note:** **Has Variants** is not mappable. It is set automatically for configurable products (see [Export Products](./export-products.md#exporting-products-with-variations)).
 
 > **Note:** The **Item Group** is normally resolved from the product's first category via the category sync mappings - you don't map it here. A fallback Item Group (`All Item Groups` by default) is used when no category is set.
 
@@ -51,7 +55,7 @@ The following ERPNext Item fields can be mapped to UnoPim attributes out of the 
 
 ### Step 1 - Open attribute mapping
 
-Navigate to **ERPNext → Attribute Mappings**.
+Navigate to **ERPNext → Credentials → Edit → ERPNext Attribute Mapping**.
 
 ### Step 2 - Map ERPNext fields to UnoPim attributes
 
@@ -63,5 +67,8 @@ For each ERPNext Item field you want to export:
 
 ### Step 3 - Save the mapping
 
-Click **Save Mapping** to store your configuration. New product exports will use this mapping.
+Click **Save** to store your configuration. New product exports will use this mapping.
+
+> [!NOTE]
+> A product export fails with an error if no attribute mapping has been saved.
 

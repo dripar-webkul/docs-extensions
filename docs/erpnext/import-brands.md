@@ -4,7 +4,7 @@ Imports ERPNext **Brand** records as options of your UnoPim brand attribute.
 
 The job type is listed as **ERPNext: Brand → Brand options**.
 
-**Prerequisites:** set up your [credentials](./setup-credentials.md) and choose the brand attribute in Brand Mapping (**ERPNext → Credentials → Edit → ERPNext Attribute Mapping**).
+**Prerequisites:** set up your [credentials](./setup-credentials.md) and choose the brand attribute in [Brand Mapping](./other-mappings.md#brand-mapping).
 
 ## Steps
 

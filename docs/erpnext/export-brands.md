@@ -4,7 +4,7 @@ Exports the options of your UnoPim brand attribute to ERPNext as **Brand** recor
 
 The job type is listed as **ERPNext: Brand options → Brand**.
 
-**Prerequisites:** set up your [credentials](./setup-credentials.md) and choose the brand attribute in Brand Mapping (**ERPNext → Credentials → Edit → ERPNext Attribute Mapping**).
+**Prerequisites:** set up your [credentials](./setup-credentials.md) and choose the brand attribute in [Brand Mapping](./other-mappings.md#brand-mapping).
 
 ## Steps
 

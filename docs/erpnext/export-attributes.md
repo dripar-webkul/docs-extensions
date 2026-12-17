@@ -6,6 +6,8 @@ The job type is listed as **ERPNext: Attributes → Item Attribute**.
 
 **Prerequisite:** set up your [credentials](./setup-credentials.md) first.
 
+This job also creates the [custom fields](./other-mappings.md#custom-attribute-mapping) selected in the credential.
+
 ## Steps
 
 1. Go to **Data Transfer → Exports** and click **Create Export**.
