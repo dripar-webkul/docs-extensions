@@ -6,7 +6,7 @@ Map UnoPim product attributes to ERPNext **Item** fields before exporting produc
 
 When you export products to ERPNext, UnoPim uses your attribute mapping to decide which product data is sent to each ERPNext Item field. Configure these mappings once so every export uses the same field alignment.
 
-Open the mapping screen from **ERPNext → Attribute Mappings**.
+Open the mapping screen from **ERPNext → Credentials → Edit → ERPNext Attribute Mapping**.
 
 ## How the mapping screen works
 
@@ -55,7 +55,7 @@ The following ERPNext Item fields can be mapped to UnoPim attributes out of the 
 
 ### Step 1 - Open attribute mapping
 
-Navigate to **ERPNext → Attribute Mappings**.
+Navigate to **ERPNext → Credentials → Edit → ERPNext Attribute Mapping**.
 
 ### Step 2 - Map ERPNext fields to UnoPim attributes
 

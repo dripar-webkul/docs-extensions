@@ -1,16 +1,12 @@
-# Other Mappings
+# Custom Fields, Brand, and Media Mapping
 
-Beyond the core [Attribute Mapping](./attribute-mapping.md), the connector provides an **Other Mappings** screen that groups three additional, optional mappings into tabs.
-
-Open it from **ERPNext → Other Mappings**. The screen has three tabs:
-
-- **Custom Attribute**
-- **Brand**
-- **Media**
+Open **ERPNext → Credentials** and edit the credential you want to configure. Use **Custom Fields** for custom attributes and **ERPNext Attribute Mapping** for brands and media.
 
 ## Custom Attribute Mapping
 
 Use this tab to push UnoPim attributes into **custom fields** on the ERPNext Item doctype - fields that don't exist in ERPNext out of the box. The connector **auto-creates the underlying custom fields** on the ERPNext side when you run the Export Attributes job.
+
+![Custom Fields tab](./assets/credentils/Edit-ERPNext-Credential-custom-fields-mapping.png)
 
 ### How it works
 
@@ -66,4 +62,3 @@ The available slots are:
 | **Attachments / Gallery** | Image, Asset, Gallery, File (multiple attributes allowed). All files are attached to the Item. |
 
 Choose the UnoPim attribute for each ERPNext media slot and click **Save**.
-
